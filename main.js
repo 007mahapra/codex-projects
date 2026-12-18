@@ -80,6 +80,8 @@ function mode(write){
 $('#write').onclick=()=>mode(true)
 $('#art').onclick=()=>mode(false)
 
+// Resolve worker and model URLs inside the deployed project directory.
+const asset = name => new URL(name, document.baseURI).href
 let worker
 function sample(){
   const all=strokes.flatMap(s=>s.points)
@@ -110,7 +112,7 @@ $('#read').onclick=async()=>{
   try{
     const {createWorker,PSM}=await import('tesseract.js')
     worker??=await createWorker('eng',1,{
-      workerPath:'/worker.min.js',corePath:'/tesseract-core-lstm.wasm.js',langPath:location.origin
+      workerPath:asset('worker.min.js'),corePath:asset('tesseract-core-lstm.wasm.js'),langPath:asset('.').slice(0,-1)
     })
     await worker.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',tessedit_pageseg_mode:PSM.SINGLE_WORD})
     let result=(await worker.recognize(pic)).data.text.trim()
@@ -175,8 +177,8 @@ camera.onclick=async()=>{
     await video.play()
     if(!tracker){
       const {HandLandmarker,FilesetResolver}=await import('@mediapipe/tasks-vision')
-      tracker=await HandLandmarker.createFromOptions(await FilesetResolver.forVisionTasks('/wasm'),{
-        baseOptions:{modelAssetPath:'/hand_landmarker.task'},runningMode:'VIDEO',numHands:1
+      tracker=await HandLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(asset('wasm')),{
+        baseOptions:{modelAssetPath:asset('hand_landmarker.task')},runningMode:'VIDEO',numHands:1
       })
     }
     if(!stream)return
