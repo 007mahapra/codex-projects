@@ -1,0 +1,1 @@
+{"name":"airink","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","predev":"node assets.js","prebuild":"node assets.js"},"dependencies":{"@fontsource-variable/dm-sans":"^5.3.1","@mediapipe/tasks-vision":"^0.10.22-rc.20250304","@tesseract.js-data/eng":"^1.0.0","lucide":"^0.468.0","ptmaker-vision-models":"^1.1.0","tesseract.js":"^6.0.1","vite":"^7.3.8"}}

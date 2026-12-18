@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Airink · Gesture studio</title></head>
+<body>
+<header><h1><svg width="46" height="40" viewBox="0 0 46 40"><path d="M4 30Q26 -9 24 10T14 31Q11 26 33 16T29 32L42 25" fill="none" stroke="#fa603b" stroke-width="5" stroke-linecap="round"/></svg>Airink</h1>
+<button id="save"><i data-lucide="download"></i>Save PNG</button></header>
+<main>
+<section>
+<nav><div class="tabs"><button class="active" id="art"><i data-lucide="palette"></i>Draw</button><button id="write"><i data-lucide="type"></i>Write</button></div>
+<button id="undo" title="Undo"><i data-lucide="undo-2"></i></button><button id="clear"><i data-lucide="trash-2"></i>Clear</button></nav>
+<div class="paper">
+<canvas width="1600" height="1100" aria-label="Drawing canvas"></canvas>
+<div id="intro">
+<svg viewBox="0 0 400 215" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#ff7041" d="M20 161C92 91 124 203 70 187S119 119 182 133"/>
+<path stroke="#8160eb" d="M203 129C154 -2 67 12 108 76Q127 105 185 125C95 102 147 211 199 133"/>
+<path stroke="#4089fa" d="M204 131C224 48 314 -23 309 44Q307 87 220 126C327 78 284 203 208 136"/>
+<path stroke="#26252b" stroke-width="6" d="M196 149Q211 123 201 97M202 111Q210 89 224 88"/>
+<path stroke="#ffba28" stroke-width="5" d="M56 42Q55 65 39 66Q55 69 56 87Q60 68 74 66Q57 61 56 42ZM337 117Q334 145 315 147Q335 150 337 175Q342 149 360 147Q339 142 337 117Z"/>
+<path stroke="#33b987" stroke-width="6" d="M159 14l7 13m25 -16 -3 14M369 88l10 -7"/>
+</svg>
+<strong>Draw in the air</strong><span>Start the camera or draw here with your mouse or touch.</span></div>
+<div id="cursor" hidden></div>
+</div>
+<footer><div id="colors"></div><label><i data-lucide="brush"></i><input aria-label="Brush size" type="range" min="3" max="45" value="14"></label></footer>
+</section>
+<aside><article><h2>Camera <small id="status">Off</small></h2>
+<div class="preview"><i data-lucide="video-off"></i><video autoplay muted playsinline></video><span id="signal"></span></div>
+<button id="camera"><i data-lucide="video"></i><span>Start camera</span></button>
+<p id="note" role="status">Video stays on your device</p></article>
+<article id="guide"><h2>Gesture guide</h2>
+<div><b><i data-lucide="hand-metal"></i></b><div><strong>Pinch to draw</strong><br>Touch thumb to index finger.</div></div>
+<div><b><i data-lucide="hand"></i></b><div><strong>Release to move</strong><br>Separate fingers to lift the pen.</div></div></article>
+<article id="reading" hidden><h2>Read handwriting</h2>Print one English letter or word in separate, uppercase letters.<button id="read">Recognize</button><output aria-live="polite"></output></article>
+</aside></main>
+<script type="module" src="/main.js"></script></body></html>
